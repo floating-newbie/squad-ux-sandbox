@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGA Code — Our Team</title>
+  <meta name="description" content="MEGA Code: the team, our products, and how to reach us." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #111833;
+      --card: #161f40;
+      --text: #e8ecff;
+      --muted: #a3acd1;
+      --accent: #6c8cff;
+      --accent-2: #39d5c3;
+      --radius: 16px;
+      --max: 1100px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav ul a { color: var(--muted); font-weight: 500; transition: color .2s; }
+    nav ul a:hover { color: var(--text); }
+
+    section { padding: 96px 0; }
+    .section-title { font-size: 2rem; margin-bottom: 12px; }
+    .section-sub { color: var(--muted); max-width: 640px; margin-bottom: 48px; }
+
+    #intro {
+      min-height: calc(100vh - 64px);
+      display: flex; align-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(108, 140, 255, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(57, 213, 195, 0.18), transparent 45%);
+    }
+    .eyebrow {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(108, 140, 255, 0.15); color: var(--accent);
+      font-size: .85rem; font-weight: 600; margin-bottom: 24px;
+    }
+    #intro h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 24px; }
+    .gradient {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    #intro p { font-size: 1.2rem; color: var(--muted); max-width: 620px; margin-bottom: 40px; }
+    .btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 600;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 24px rgba(108, 140, 255, .35); }
+    .btn-ghost { border: 1px solid rgba(255, 255, 255, .2); }
+    .stats { display: flex; gap: 48px; margin-top: 64px; flex-wrap: wrap; }
+    .stat strong { display: block; font-size: 2rem; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+
+    #products { background: var(--bg-alt); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 32px;
+      border: 1px solid rgba(255, 255, 255, .06);
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(108, 140, 255, .5); }
+    .icon {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 1.5rem; margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); margin-bottom: 20px; }
+    .card ul { list-style: none; color: var(--muted); font-size: .95rem; }
+    .card li::before { content: "✓ "; color: var(--accent-2); font-weight: 700; }
+
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .contact-info .item { display: flex; gap: 16px; margin-bottom: 24px; }
+    .contact-info .item .icon { width: 44px; height: 44px; font-size: 1.1rem; margin: 0; flex-shrink: 0; }
+    .contact-info .item small { color: var(--muted); display: block; }
+    form { background: var(--card); padding: 32px; border-radius: var(--radius); display: grid; gap: 16px; }
+    label { font-size: .9rem; color: var(--muted); display: grid; gap: 6px; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--bg); border: 1px solid rgba(255, 255, 255, .12); color: var(--text);
+      font: inherit;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    form button { border: none; cursor: pointer; font: inherit; }
+    #form-status { color: var(--accent-2); font-size: .95rem; min-height: 1.2em; }
+
+    footer { border-top: 1px solid rgba(255, 255, 255, .06); padding: 32px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      nav ul { gap: 16px; font-size: .9rem; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      section { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a href="#intro" class="logo">MEGA<span>Code</span></a>
+      <ul>
+        <li><a href="#intro">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro">
+      <div class="container">
+        <span class="eyebrow">Hello, we're MEGA Code 👋</span>
+        <h1>We build software that <span class="gradient">makes teams faster.</span></h1>
+        <p>MEGA Code is a small team of engineers and designers who turn complex problems into simple, reliable products. We care about craft, speed, and the people who use what we ship.</p>
+        <div class="btns">
+          <a href="#products" class="btn btn-primary">See our products</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>3</strong><span>Products shipped</span></div>
+          <div class="stat"><strong>100%</strong><span>Remote-friendly</span></div>
+          <div class="stat"><strong>24/7</strong><span>Curiosity</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-sub">Three products, one goal: help people do their best work with less friction.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">⚡</div>
+            <h3>MEGA Flow</h3>
+            <p>Workflow automation that connects your tools and removes repetitive work.</p>
+            <ul>
+              <li>Drag-and-drop pipelines</li>
+              <li>100+ integrations</li>
+              <li>Real-time monitoring</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">🧠</div>
+            <h3>MEGA Insight</h3>
+            <p>AI-powered analytics that turns raw data into clear, actionable answers.</p>
+            <ul>
+              <li>Natural-language queries</li>
+              <li>Auto-generated dashboards</li>
+              <li>Anomaly alerts</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon">🛡️</div>
+            <h3>MEGA Guard</h3>
+            <p>Code quality and security checks that run on every commit.</p>
+            <ul>
+              <li>Static analysis</li>
+              <li>Dependency scanning</li>
+              <li>CI/CD integration</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-sub">Questions, partnerships, or just want to say hi? We'd love to hear from you.</p>
+        <div class="contact-wrap">
+          <div class="contact-info">
+            <div class="item">
+              <div class="icon">✉️</div>
+              <div><small>Email</small><a href="mailto:hello@megacode.example">hello@megacode.example</a></div>
+            </div>
+            <div class="item">
+              <div class="icon">📍</div>
+              <div><small>Office</small>Seoul, South Korea</div>
+            </div>
+            <div class="item">
+              <div class="icon">💻</div>
+              <div><small>GitHub</small><a href="https://github.com/floating-newbie" target="_blank" rel="noopener">github.com/floating-newbie</a></div>
+            </div>
+          </div>
+          <form id="contact-form">
+            <label>Name <input type="text" name="name" required /></label>
+            <label>Email <input type="email" name="email" required /></label>
+            <label>Message <textarea name="message" rows="5" required></textarea></label>
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p id="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> MEGA Code. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent("Hello from " + data.get("name"));
+      const body = encodeURIComponent(data.get("message") + "\n\n— " + data.get("name") + " (" + data.get("email") + ")");
+      window.location.href = "mailto:hello@megacode.example?subject=" + subject + "&body=" + body;
+      document.getElementById("form-status").textContent = "Thanks! Your email app should open to send the message.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
