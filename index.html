@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGA Code — Developer-First AI Systems</title>
+  <meta name="description" content="MEGA Code builds developer-first AI tools, sandboxed agent runtimes, and shared team context systems." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#intro" class="brand" aria-label="MEGA Code home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-text">MEGA <span>Code</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="#intro">Intro</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intro Section -->
+    <section id="intro" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">MEGA Code · Engineering &amp; AI Systems</p>
+          <h1>Software built for teams shipping with autonomous agents.</h1>
+          <p class="lead">
+            We are <strong>MEGA Code</strong> — an engineering team crafting reliable,
+            auditable, and developer-friendly infrastructure for multi-agent software
+            development. From sandboxed execution to shared team memory, we turn
+            AI workflows into dependable engineering tools.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">Explore 3 Products</a>
+            <a class="btn btn-secondary" href="#contact">Contact the Team</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Team highlights">
+          <div class="card-header">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+            <span class="card-title">mega-code.overview</span>
+          </div>
+          <dl class="metrics">
+            <div class="metric">
+              <dt>Mission</dt>
+              <dd>Safe, fast, human-in-the-loop agentic engineering</dd>
+            </div>
+            <div class="metric">
+              <dt>Core Focus</dt>
+              <dd>Orchestration, Sandboxing &amp; Shared Context</dd>
+            </div>
+            <div class="metric">
+              <dt>Philosophy</dt>
+              <dd>Small focused diffs, verifiable tests, zero guesswork</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section products-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Our Products</p>
+          <h2>Three focused tools that work together</h2>
+          <p class="section-sub">
+            Each product solves a distinct layer of the modern AI engineering stack —
+            use them individually or as a unified platform.
+          </p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-top">
+              <span class="product-badge">01 · Orchestration</span>
+              <h3>MEGA Squad</h3>
+            </div>
+            <p class="product-desc">
+              A collaborative workspace where engineers and coding agents plan,
+              branch, review, and ship pull requests together with full visibility.
+            </p>
+            <ul class="product-features">
+              <li>Session-based task delegation &amp; patrol monitoring</li>
+              <li>Human approval gates for high-impact actions</li>
+              <li>Integrated PR creation &amp; artifact previews</li>
+            </ul>
+          </article>
+
+          <article class="product-card">
+            <div class="product-top">
+              <span class="product-badge">02 · Runtime</span>
+              <h3>MEGA Harness</h3>
+            </div>
+            <p class="product-desc">
+              A deterministic, sandboxed execution runtime that gives agents
+              controlled access to shells, files, and external tools.
+            </p>
+            <ul class="product-features">
+              <li>Isolated per-session sandboxes &amp; secret injection</li>
+              <li>Structured tool calls with clear audit trails</li>
+              <li>Background task streaming &amp; clean recovery</li>
+            </ul>
+          </article>
+
+          <article class="product-card">
+            <div class="product-top">
+              <span class="product-badge">03 · Memory</span>
+              <h3>MEGA Context</h3>
+            </div>
+            <p class="product-desc">
+              A versioned rules and skills registry that keeps every engineer and
+              agent aligned on architecture, style, and safety standards.
+            </p>
+            <ul class="product-features">
+              <li>Layered system, team, and repository guidance</li>
+              <li>Reusable skill definitions &amp; tool playbooks</li>
+              <li>Consistent behavior across every project session</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Contact Us</p>
+          <h2>Let’s build together</h2>
+          <p class="section-sub">
+            Have a question about MEGA Code, want to collaborate, or interested in
+            trying our tools with your engineering team? Reach out directly.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:hello@megacode.dev">hello@megacode.dev</a>
+            </li>
+            <li>
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/floating-newbie/squad-ux-sandbox" target="_blank" rel="noopener noreferrer">
+                github.com/floating-newbie/squad-ux-sandbox
+              </a>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              <span>Distributed Engineering Team</span>
+            </li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" required />
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us what you are building..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> MEGA Code. Built with focus and clarity.</p>
+      <div class="footer-links">
+        <a href="#intro">Intro</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
