@@ -230,7 +230,6 @@
       const body = encodeURIComponent(data.get("message") + "\n\n— " + data.get("name") + " (" + data.get("email") + ")");
       window.location.href = "mailto:hello@megacode.example?subject=" + subject + "&body=" + body;
       document.getElementById("form-status").textContent = "Thanks! Your email app should open to send the message.";
-      this.reset();
     });
   </script>
 </body>
