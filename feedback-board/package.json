@@ -1,0 +1,14 @@
+{
+  "name": "feedback-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Design feedback board with pinned comments on screen mockups",
+  "type": "module",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

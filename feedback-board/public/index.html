@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Board — 디자인 피드백 보드</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a href="/" class="brand" data-link>
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Feedback Board</span>
+          </a>
+          <nav id="breadcrumb" class="breadcrumb" aria-label="현재 위치"></nav>
+        </div>
+        <div class="topbar-right">
+          <div class="user-chip" id="user-chip">
+            <span class="user-label">작성자</span>
+            <strong id="current-user-name">미설정</strong>
+            <button type="button" class="btn-text" id="change-user-btn">변경</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content"></main>
+  </div>
+
+  <!-- 간이 로그인 모달 -->
+  <div id="login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-card">
+      <h2 id="login-title">이름 입력 (간이 로그인)</h2>
+      <p class="modal-desc">코멘트와 답글에 표시될 이름(또는 역할)을 입력해주세요.</p>
+      <form id="login-form">
+        <label class="field-label" for="login-name-input">이름</label>
+        <input
+          id="login-name-input"
+          type="text"
+          class="input"
+          placeholder="예: 민지(PM), 서연(디자이너)"
+          maxlength="30"
+          required
+        />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="login-cancel-btn">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 새 보드 만들기 모달 -->
+  <div id="board-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="board-modal-title">
+    <div class="modal-card">
+      <h2 id="board-modal-title">새 보드 만들기</h2>
+      <p class="modal-desc">피드백을 모을 프로젝트 또는 기능 단위의 보드 이름을 입력하세요.</p>
+      <form id="board-form">
+        <label class="field-label" for="board-name-input">보드 이름</label>
+        <input
+          id="board-name-input"
+          type="text"
+          class="input"
+          placeholder="예: 온보딩 플로우 개선"
+          maxlength="80"
+          required
+        />
+        <p id="board-form-error" class="form-error hidden"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="board-cancel-btn">취소</button>
+          <button type="submit" class="btn btn-primary">만들기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
