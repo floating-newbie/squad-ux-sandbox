@@ -1,0 +1,13 @@
+{
+  "name": "feedback-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "디자인 시안 위에 핀 코멘트를 남기는 내부 피드백 보드",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
